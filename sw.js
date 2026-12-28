@@ -1,4 +1,4 @@
-const CACHE = 'boersencamp-v2';
+const CACHE = 'boersencamp-v3';
 const ASSETS = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -19,7 +19,7 @@ self.addEventListener('fetch', (event) => {
     const request = event.request;
     if (request.method !== 'GET') return;
     event.respondWith(
-        fetch(request)
+        fetch(request, { cache: 'no-store' })
             .then((response) => {
                 const copy = response.clone();
                 caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
